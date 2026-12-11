@@ -1,5 +1,4 @@
 import csv
-from datetime import datetime
 from random import randrange
 
 import click
@@ -20,13 +19,7 @@ db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 
 
-class Opinion(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    title = db.Column(db.String(128), nullable=False)
-    text = db.Column(db.Text, unique=True, nullable=False)
-    source = db.Column(db.String(256))
-    timestamp = db.Column(db.DateTime, index=True, default=datetime.utcnow)
-    added_by = db.Column(db.String(64))
+
 
 
 class OpinionForm(FlaskForm):
@@ -36,7 +29,7 @@ class OpinionForm(FlaskForm):
                     Length(1, 128)]
     )
     text = TextAreaField(
-        'Напишите мнение', 
+        'Напишите мнение',
         validators=[DataRequired(message='Обязательное поле')]
     )
     source = URLField(
@@ -65,8 +58,8 @@ def add_opinion_view():
             flash('Такое мнение уже было оставлено ранее!')
             return render_template('add_opinion.html', form=form)
         opinion = Opinion(
-            title=form.title.data, 
-            text=text, 
+            title=form.title.data,
+            text=text,
             source=form.source.data
         )
         db.session.add(opinion)
